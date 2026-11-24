@@ -246,7 +246,8 @@ public class ArrayLists {
             }
         }
         
-    System.out.println("Longest: " + longest + "   Has glass frog: " + hasFrog);
+    System.out.println("Longest: " + longest);
+    System.out.println("Has glass frog: " + hasFrog);
     return longer;
     
 } 
