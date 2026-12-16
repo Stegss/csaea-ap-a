@@ -7,5 +7,9 @@ public class ReadFilesTester {
         ReadFiles.printAllLines("grades.txt");
         ReadFiles.fileContains("lorem.txt", "dolore");
 
+        ReadFiles.countLines("grades.txt");
+        ReadFiles.countTokens("lorem.txt");
+        ReadFiles.countTokensLongerThan("lorem.txt", 3);
+
     }
 }
