@@ -1,5 +1,6 @@
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class ReadFiles {
@@ -50,11 +51,12 @@ public class ReadFiles {
             if (s.next().equals(target)) {
                 found = true;
             } 
-            s.close();
-            System.out.println(found);
-        } return found;
-
-     }
+            
+        } 
+        s.close();
+        System.out.println(found);
+        return found;
+     } 
 
      // count all the lines
 
@@ -110,25 +112,95 @@ public class ReadFiles {
      * after the while loop, return only the name
     */
 
-    public static String topStudent(String filename) throws IOException {
+        public static String topStudent(String filename) throws IOException {
         Scanner s = new Scanner(new File(filename));
-        String topStudent = "";
-        int bestScore = 0;
-
+        String best = "";
+        int max = Integer.MIN_VALUE;    // any real score beats this
         while (s.hasNext()) {
+            
             String name = s.next();
             int score = s.nextInt();
 
-            if (score > bestScore) {
-                topStudent = name;
-                bestScore = score;
+            if (score > max) {
+                max = score;
+                best = name;            // update both together
             }
-            s.close();
-            return name;
+
+        }
+        s.close();
+        return best;
+    }
+
+    public static void printRecords(String filename) throws IOException {
+
+        Scanner s = new Scanner(new File(filename));
+        while (s.hasNext()) {
+            String line = s.nextLine(); // store the whole line as ONE String: "Ada 92"
+            String[] parts = line.split(" "); // split at each space {"Ada", "92"}
+            
+            String name = parts[0];
+            int score = Integer.parseInt(parts[1]);
+            System.out.println(name + " -> " + (score + 3) + " with curve. "); 
+
+        }
+        s.close();
+        
+    }
+
+    // read the file ONCE into an ArrayList; work with the list after that
+    // return an ArrayList of all the scores
+    public static ArrayList<Integer> readScores(String filename) throws IOException {
+
+        Scanner s = new Scanner(new File(filename));
+        // create empty arraylist
+        ArrayList<Integer> scores = new ArrayList<Integer>();
+
+        while (s.hasNext()) {
+            s.next(); //moves my scanner pointer, does not save it, skip the name
+            scores.add(s.nextInt()); // add the scores to array list
+        }
+        s.close();
+        System.out.println(scores);
+        return scores;
+    }
+
+
+    // create helper function to average the scores in an arraylist
+    public static double averageScore(ArrayList<Integer> scores) {
+        int sum = 0;
+
+        for (int score : scores) {
+            sum += score;
+        }
+        System.out.println((double) sum / scores.size());
+        return (double) sum / scores.size();
+    }
+
+     /* ===== CHECKPOINT 3: File to Filtered List =====
+     * CHALLENGE:
+     * Write passing(String filename, int cutoff) that RETURNS A NEW ArrayList containing every
+     * name with a score >= cutoff.
+     * Example: grades.txt, 90  ->  [Ada, Katherine]
+     * Tools:   hasNext(), next(), nextInt(), building a new list with add(obj)
+     */
+
+     public static ArrayList<String> passing(String filename, int cutoff) throw IOException {
+
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> greater = new ArrayList<String>();
+
+        while (s.hasNext()) {
+            s.next();
+            if (s.nextInt() >= cutoff) {
+                greater.add(s.next());
+            }
+            s.close();        
+            System.out.println(greater);
+            return greater;
         }
 
-
-    }
+        
+     }
 
 
 
