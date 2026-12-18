@@ -184,23 +184,79 @@ public class ReadFiles {
      * Tools:   hasNext(), next(), nextInt(), building a new list with add(obj)
      */
 
-     public static ArrayList<String> passing(String filename, int cutoff) throw IOException {
+     public static ArrayList<String> passing(String filename, int cutoff) throws IOException {
 
         Scanner s = new Scanner(new File(filename));
         ArrayList<String> greater = new ArrayList<String>();
 
         while (s.hasNext()) {
-            s.next();
-            if (s.nextInt() >= cutoff) {
-                greater.add(s.next());
+            String name = s.next();
+            int score = s.nextInt();
+            if (score >= cutoff) {
+                greater.add(name);
             }
+
+        }
             s.close();        
             System.out.println(greater);
             return greater;
-        }
 
         
      }
+
+     public static double receiptTotal(String filename) throws IOException {
+
+        Scanner s = new Scanner(new File(filename));
+        double total = 0.0;
+        
+        while (s.hasNext()) {
+
+            String line = s.nextLine();
+            String[] parts = line.split(" ");
+
+            String name = parts[0];
+            double price = Double.parseDouble(parts[1]);
+            int quantity = Integer.parseInt(parts[2]);
+
+            double cost = price * quantity;
+            System.out.println(name + ": " + cost);
+            total += cost;
+        }
+        s.close();
+        System.out.println("Total: " + total);
+        return total;
+
+     }
+
+
+     public static ArrayList<String> deadParts(String filename, String category) throws IOException {
+
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> dead = new ArrayList<String>();
+
+        while (s.hasNext()) {
+            String name = s.next();
+            String type = s.next();
+            boolean works = s.nextBoolean();
+        }
+
+        if (works) {
+
+            System.out.println(name + " [" + category + "]" + " OK ");
+
+        } else {
+            System.out.println(name + " [" + category + "]" + " DEAD ");
+            if (type.equals(category)) {
+                dead.add(name);
+            }
+        }
+        s.close();
+        System.out.println(dead);
+        return dead;
+     }
+     
+
+
 
 
 
